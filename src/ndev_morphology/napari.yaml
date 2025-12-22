@@ -1,8 +1,83 @@
 name: ndev-morphology
 display_name: ndev Morphology
-# use 'hidden' to remove plugin from napari hub search results
 visibility: public
-# see https://napari.org/stable/plugins/technical_references/manifest.html#fields for valid categories
-# categories: []
+categories: [Annotation, Segmentation]
 contributions:
   commands:
+    - id: ndev-morphology.refine_labels
+      title: Refine Labels
+      python_name: ndev_morphology.widgets:refine_labels_widget
+    - id: ndev-morphology.skeletonize_labels
+      title: Skeletonize Labels
+      python_name: ndev_morphology.widgets:skeletonize_labels_widget
+    - id: ndev-morphology.prune_skeleton
+      title: Prune Skeleton
+      python_name: ndev_morphology.widgets:prune_skeleton_widget
+    - id: ndev-morphology.skeleton_to_shapes
+      title: Skeleton to Shapes
+      python_name: ndev_morphology.widgets:skeleton_to_shapes
+    - id: ndev-morphology.skeleton_graph
+      title: Skeleton Graph
+      python_name: ndev_morphology.widgets:skeleton_graph
+    - id: ndev-morphology.sholl_analysis
+      title: Sholl Analysis
+      python_name: ndev_morphology.widgets:sholl_analysis
+    - id: ndev-morphology.soma_detection
+      title: Soma Detection
+      python_name: ndev_morphology.widgets:soma_detection
+    - id: ndev-morphology.branch_analysis
+      title: Branch Analysis
+      python_name: ndev_morphology.widgets:branch_analysis
+    - id: ndev-morphology.cell_analysis
+      title: Cell Analysis
+      python_name: ndev_morphology.widgets:cell_analysis
+    - id: ndev-morphology.directed_tree
+      title: Directed Tree Analysis
+      python_name: ndev_morphology.widgets:directed_tree_analysis
+    - id: ndev-morphology.batch_analysis
+      title: Batch Analysis
+      python_name: ndev_morphology.widgets:BatchAnalysisWidget
+  widgets:
+    - command: ndev-morphology.refine_labels
+      display_name: Refine Labels
+    - command: ndev-morphology.skeletonize_labels
+      display_name: Skeletonize Labels
+    - command: ndev-morphology.prune_skeleton
+      display_name: Prune Skeleton
+    - command: ndev-morphology.skeleton_to_shapes
+      display_name: Skeleton to Shapes
+    - command: ndev-morphology.skeleton_graph
+      display_name: Skeleton Graph
+    - command: ndev-morphology.sholl_analysis
+      display_name: Sholl Analysis
+    - command: ndev-morphology.soma_detection
+      display_name: Soma Detection
+    - command: ndev-morphology.branch_analysis
+      display_name: Branch Analysis
+    - command: ndev-morphology.cell_analysis
+      display_name: Cell Analysis
+    - command: ndev-morphology.directed_tree
+      display_name: Directed Tree Analysis
+    - command: ndev-morphology.batch_analysis
+      display_name: Batch Analysis
+  # npe2 menu contributions for ndev-assistant discovery
+  menus:
+    # Register our submenu under napari's plugins menu
+    napari/plugins:
+    - submenu: ndev-morphology
+    # Define our operations in our submenu
+    ndev-morphology:
+    - command: ndev-morphology.refine_labels
+    - command: ndev-morphology.skeletonize_labels
+    - command: ndev-morphology.prune_skeleton
+    - command: ndev-morphology.skeleton_to_shapes
+    - command: ndev-morphology.skeleton_graph
+    - command: ndev-morphology.sholl_analysis
+    - command: ndev-morphology.soma_detection
+    - command: ndev-morphology.branch_analysis
+    - command: ndev-morphology.cell_analysis
+    - command: ndev-morphology.directed_tree
+    - command: ndev-morphology.batch_analysis
+  submenus:
+  - id: ndev-morphology
+    label: Morphology (ndev)
