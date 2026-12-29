@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "ndev-morphology"
 dynamic = ["version"]
-description = "Morphology analysis of skeleton-like objects"
+description = "Label operations for skeleton-like objects, in napari or Python."
 readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
@@ -31,6 +31,7 @@ requires-python = ">=3.11"
 dependencies = [
     "numpy>=1.26",
     "scikit-image>=0.22",
+    "scipy>=1.11",
 ]
 
 [project.optional-dependencies]
@@ -50,9 +51,11 @@ ndev-morphology = "ndev_morphology:napari.yaml"
 
 [dependency-groups]
 dev = [
+    "packaging>=23.0",
     "napari[pyqt6]>=0.5.4",
     "pytest>=8.0",
     "pytest-cov>=6.0",
+    "pytest-qt>=4.4",
     "prek>=0.3",
     "ruff>=0.14",
 ]
