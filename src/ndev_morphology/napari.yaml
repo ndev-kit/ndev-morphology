@@ -1,8 +1,58 @@
 name: ndev-morphology
 display_name: ndev Morphology
-# use 'hidden' to remove plugin from napari hub search results
 visibility: public
-# see https://napari.org/stable/plugins/technical_references/manifest.html#fields for valid categories
-# categories: []
+categories: ["Segmentation", "Image Processing"]
 contributions:
   commands:
+    - id: ndev-morphology.connect_breaks_between_labels
+      python_name: ndev_morphology.labels:connect_breaks_between_labels
+      title: Connect breaks between labels
+    - id: ndev-morphology.filter_labels_by_size
+      python_name: ndev_morphology.labels:filter_labels_by_size
+      title: Filter labels by size
+    - id: ndev-morphology.exclude_labels_on_edges
+      python_name: ndev_morphology.labels:exclude_labels_on_edges
+      title: Exclude labels on edges
+    - id: ndev-morphology.label_voronoi_based_on_intensity
+      python_name: ndev_morphology.labels:label_voronoi_based_on_intensity
+      title: Split labels by intensity peaks
+    - id: ndev-morphology.convert_float_to_int
+      python_name: ndev_morphology.labels:convert_float_to_int
+      title: Convert decimal labels to whole numbers
+    - id: ndev-morphology.skeletonize_labels
+      python_name: ndev_morphology.skeleton:skeletonize_labels
+      title: Skeletonize labels
+    - id: ndev-morphology.separate_touching_skeleton_labels
+      python_name: ndev_morphology.skeleton:separate_touching_skeleton_labels
+      title: Separate touching skeletons
+    - id: ndev-morphology.fill_skeleton_gaps
+      python_name: ndev_morphology.skeleton:fill_skeleton_gaps
+      title: Fill skeleton gaps
+
+  # napari builds each widget from the function's signature. napari-assistant
+  # lists the ones named "Category > Name", so keep that form.
+  widgets:
+    - command: ndev-morphology.connect_breaks_between_labels
+      display_name: Segmentation post-processing > Connect breaks between labels (ndev)
+      autogenerate: true
+    - command: ndev-morphology.filter_labels_by_size
+      display_name: Segmentation post-processing > Filter labels by size (ndev)
+      autogenerate: true
+    - command: ndev-morphology.exclude_labels_on_edges
+      display_name: Segmentation post-processing > Exclude labels on edges (ndev)
+      autogenerate: true
+    - command: ndev-morphology.label_voronoi_based_on_intensity
+      display_name: Segmentation post-processing > Split labels by intensity peaks (ndev)
+      autogenerate: true
+    - command: ndev-morphology.convert_float_to_int
+      display_name: Segmentation post-processing > Convert decimal labels to whole numbers (ndev)
+      autogenerate: true
+    - command: ndev-morphology.skeletonize_labels
+      display_name: Segmentation post-processing > Skeletonize labels (ndev)
+      autogenerate: true
+    - command: ndev-morphology.separate_touching_skeleton_labels
+      display_name: Segmentation post-processing > Separate touching skeletons (ndev)
+      autogenerate: true
+    - command: ndev-morphology.fill_skeleton_gaps
+      display_name: Segmentation post-processing > Fill skeleton gaps (ndev)
+      autogenerate: true
