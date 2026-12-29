@@ -1,3 +1,7 @@
+[build-system]
+requires = ["hatchling", "hatch-vcs"]
+build-backend = "hatchling.build"
+
 [project]
 name = "ndev-morphology"
 dynamic = ["version"]
@@ -6,53 +10,34 @@ readme = "README.md"
 license = "BSD-3-Clause"
 license-files = ["LICENSE"]
 authors = [
-  {name = "Tim Monko"},
-  {email = "timmonko@gmail.com"},
+    { name = "Tim Monko", email = "timmonko@gmail.com" }
 ]
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "Framework :: napari",
-    "Intended Audience :: Developers",
+    "Intended Audience :: Education",
+    "Intended Audience :: Science/Research",
     "Operating System :: OS Independent",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Scientific/Engineering :: Image Processing",
 ]
-requires-python = ">=3.10"
-# napari can be included in dependencies if napari imports are required.
-# However, you should not include napari[all], napari[qt],
-# or any other Qt bindings directly (e.g. PyQt5, PySide2).
-# See best practices: https://napari.org/stable/plugins/building_a_plugin/best_practices.html
+requires-python = ">=3.11"
 dependencies = [
-    "numpy",
-    "magicgui",
-    "napari",
-    "scikit-image>=0.18.0",
-    "pyclesperanto",
-    "ndevio>=0.5.0",
-    "nbatch>=0.0.4",
+    "numpy>=1.26",
+    "scikit-image>=0.22",
 ]
 
 [project.optional-dependencies]
-# Allow easily installation with the full, default napari installation
-# (including Qt backend) using ndev-morphology[all].
-qtpy-backend = [
-    "napari[pyqt6]",
-]
-
-
-[dependency-groups]
-dev = [
-    "tox-uv",
-    "pytest",  # https://docs.pytest.org/en/latest/contents.html
-    "pytest-cov",  # https://pytest-cov.readthedocs.io/en/latest/
-    "pre-commit",
-    "napari[pyqt6]",
+# napari with PyQt6 and its optional packages, except numba
+all = [
+    "napari[pyqt6,optional-base]>=0.5.4",
+    "bermuda>=0.1.5",  # not napari[bermuda], which needs napari 0.6
 ]
 
 [project.entry-points."napari.manifest"]
@@ -60,34 +45,24 @@ ndev-morphology = "ndev_morphology:napari.yaml"
 
 [project.urls]
 "Bug Tracker" = "https://github.com/ndev-kit/ndev-morphology/issues"
-"Documentation" = "https://github.com/ndev-kit/ndev-morphology#README.md"
+"Documentation" = "https://ndev-kit.github.io/"
 "Source Code" = "https://github.com/ndev-kit/ndev-morphology"
-"User Support" = "https://github.com/ndev-kit/ndev-morphology/issues"
 
-[build-system]
-requires = ["setuptools>=42.0.0", "setuptools_scm"]
-build-backend = "setuptools.build_meta"
+[dependency-groups]
+dev = [
+    "napari[pyqt6]>=0.5.4",
+    "pytest>=8.0",
+    "pytest-cov>=6.0",
+    "prek>=0.3",
+    "ruff>=0.14",
+]
 
-[tool.setuptools]
-include-package-data = true
-
-[tool.setuptools.packages.find]
-where = ["src"]
-
-[tool.setuptools.package-data]
-"*" = ["*.yaml"]
-
-[tool.setuptools_scm]
-write_to = "src/ndev_morphology/_version.py"
+[tool.hatch.version]
+source = "vcs"
 fallback_version = "0.0.1+nogit"
 
-[tool.pytest.ini_options]
-minversion = "6.0"
-addopts = ["-ra", "--showlocals", "--strict-markers", "--strict-config"]
-xfail_strict = true
-# filterwarnings = ["error"]  # recommended by PP309; deprecation warnings cause failures so leaving for the user to enable if desired
-log_cli_level = "INFO"
-testpaths = ["tests"]
+[tool.hatch.build.hooks.vcs]
+version-file = "src/ndev_morphology/_version.py"
 
 [tool.ruff]
 line-length = 79
@@ -110,3 +85,22 @@ lint.ignore = [
     "UP006", "UP007", # type annotation. As using magicgui require runtime type annotation then we disable this.
 ]
 fix = true
+
+[tool.coverage.report]
+show_missing = true
+exclude_lines = [
+    "pragma: no cover",
+    "if TYPE_CHECKING:",
+    "raise NotImplementedError()",
+    "except ImportError:",
+    "pass",
+    "^ +\\.\\.\\.$",
+]
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = ["-ra", "--showlocals", "--strict-markers", "--strict-config"]
+xfail_strict = true
+# filterwarnings = ["error"]  # recommended by PP309; deprecation warnings cause failures so leaving for the user to enable if desired
+log_cli_level = "INFO"
+testpaths = ["tests"]
